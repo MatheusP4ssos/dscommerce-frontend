@@ -10,6 +10,10 @@ export interface ProductMin {
   imgUrl: string
 }
 
+export interface CartItem extends ProductMin {
+  quantity: number
+}
+
 export interface Product extends ProductMin {
   description: string
   categories: string[]

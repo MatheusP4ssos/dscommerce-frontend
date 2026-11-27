@@ -1,15 +1,16 @@
-# DSCommerce Frontend
+# BestBuy Frontend
 
-Frontend de portfólio para a API DSCommerce. Projeto React + TypeScript com Vite, CSS puro e deploy na Vercel.
+Loja demo de portfólio com marca BestBuy, integrada à API DSCommerce. Projeto React + TypeScript com Vite, CSS puro e deploy na Vercel.
 
 ## Funcionalidades
 
-- Home com apresentação do projeto, categorias e produtos em destaque.
-- Catálogo com filtro por categoria e paginação.
-- Página de detalhe do produto.
+- Home com banner de ofertas, carrossel infinito de produtos, categorias e vitrine.
+- Catálogo com filtro por categoria, paginação e busca local por nome via `?q=`.
+- Carrinho local com quantidade, remoção e subtotal; checkout permanece demonstrativo.
+- Página de detalhe do produto com ação de adicionar ao carrinho.
 - Login demo com `POST /auth/login`; token mantido apenas em memória.
 - Cadastro com `POST /users`, habilitado somente em desenvolvimento/preview.
-- Estados de carregamento, erro, retry para `503` e página 404.
+- Estados de carregamento, erro, retry para `503`, reduced motion e página 404.
 
 ## Executar localmente
 

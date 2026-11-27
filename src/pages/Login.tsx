@@ -85,10 +85,10 @@ export function Login() {
   return (
     <section className="section auth-section">
       <div className="auth-card">
-        <span className="eyebrow">Acesso</span>
+        <span className="eyebrow">Sua conta BestBuy</span>
         <h1>{mode === 'login' ? 'Entrar' : 'Criar conta'}</h1>
         <p className="muted">
-          Demonstração de autenticação com a API DSCommerce.
+          Acesse sua conta para acompanhar seus produtos favoritos nesta loja demo.
         </p>
 
         {signupEnabled ? (

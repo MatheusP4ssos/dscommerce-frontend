@@ -4,10 +4,12 @@ import { ErrorState, LoadingState } from '../components/Feedback'
 import { getProduct } from '../lib/api'
 import { formatPrice } from '../lib/format'
 import { useAsync } from '../lib/useAsync'
+import { useCart } from '../lib/useCart'
 import type { Product } from '../types'
 
 export function ProductDetail() {
   const { id } = useParams()
+  const { add } = useCart()
   const [reloadKey, setReloadKey] = useState(0)
   const productId = Number(id)
   const invalidId = !Number.isInteger(productId) || productId <= 0
@@ -52,6 +54,19 @@ export function ProductDetail() {
                 </span>
               ))}
             </div>
+            <div className="detail-actions">
+              <button
+                type="button"
+                className="button button-primary"
+                onClick={() => add(product)}
+              >
+                Adicionar ao carrinho
+              </button>
+              <Link to="/products" className="button button-secondary">
+                Continuar comprando
+              </Link>
+            </div>
+            <p className="detail-note">Carrinho demonstrativo: nenhum pedido é enviado à API.</p>
           </div>
         </div>
       ) : null}

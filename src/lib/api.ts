@@ -93,6 +93,17 @@ export function getProducts(params: {
   return request<Page<ProductMin>>(`${path}?${search.toString()}`)
 }
 
+export async function getAllProducts(): Promise<ProductMin[]> {
+  const size = 100
+  const first = await getProducts({ page: 0, size })
+  const products = [...first.content]
+  for (let page = 1; page < first.totalPages; page += 1) {
+    const result = await getProducts({ page, size })
+    products.push(...result.content)
+  }
+  return products
+}
+
 export function getProduct(id: number): Promise<Product> {
   return request<Product>(`/products/${id}`)
 }
