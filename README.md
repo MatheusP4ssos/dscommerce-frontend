@@ -39,15 +39,17 @@ npm run preview
 
 ## Deploy
 
+Deploy validado em produção: https://dscommerce-frontend-f849lsafe-matheusp4ssos.vercel.app
+
 O deploy é feito na Vercel a partir do repositório GitHub `dscommerce-frontend`:
 
 - Framework Preset: `Vite`.
 - Build Command: `npm run build`.
 - Output Directory: `dist`.
-- Variável de ambiente: `VITE_API_URL=https://dscommerce-kyjz.onrender.com`.
+- Variáveis de ambiente: `VITE_API_URL=https://dscommerce-kyjz.onrender.com` em Production/Preview e `VITE_ENABLE_SIGNUP=true` apenas em Preview.
 - `vercel.json` adiciona rewrite SPA para `/index.html`.
 
-Depois do deploy, atualizar `CORS_ORIGINS` no Render para incluir o domínio `.vercel.app` e `http://localhost:5173`, e fazer redeploy da API.
+`CORS_ORIGINS` no Render inclui `http://localhost:3000`, `http://localhost:5173`, `http://127.0.0.1:5173` e a URL de produção acima. Após alterar CORS, fazer redeploy da API.
 
 ## Estrutura
 
